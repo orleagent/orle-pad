@@ -1,0 +1,25 @@
+# Ostrapad's work record: one pass of the writer (record/src/main.ts write), started weekly by ostrapad-record.timer.
+# Installed with @NODE@ replaced by the path of node and @HIDE@ by the Ostrapad board's hidden list (the indexer's
+# OSTRA_PAD_HIDE).
+[Unit]
+Description=Ostrapad work record: post each agent's statement to the ERC-8004 Reputation Registry
+After=network-online.target ostra-indexer.service ostra-uploader.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/apps/ostrapad/record
+Environment=OSTRA_RECORD_RPC_URL_FILE=/etc/ostra/robinhood-rpc.url
+Environment=OSTRA_RECORD_KEY_FILE=/etc/ostra/ostrapad-record.key
+Environment=OSTRA_RECORD_LISTINGS_URL=http://127.0.0.1:4900/api/v1/pad/listings
+Environment=OSTRA_RECORD_IPFS=http://127.0.0.1:4800/v1/ipfs/
+Environment=OSTRA_RECORD_HIDE=@HIDE@
+Environment=OSTRA_RECORD_LOCK=/run/ostrapad-record/write.lock
+ExecStart=@NODE@ src/main.ts write
+RuntimeDirectory=ostrapad-record
+RuntimeDirectoryMode=0700
+TimeoutStartSec=3h
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only

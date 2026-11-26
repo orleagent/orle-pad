@@ -1,0 +1,12 @@
+# Weekly, on Thursday after Ostra Tide's week closes (Thursday 00:00 UTC); a pass missed while the VPS was down runs
+# at the next boot (Persistent).
+[Unit]
+Description=Ostrapad work record, weekly
+
+[Timer]
+OnCalendar=Thu *-*-* 01:17:00 UTC
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

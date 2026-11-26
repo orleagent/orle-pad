@@ -1,0 +1,15 @@
+{
+  "name": "orle-pad-record",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ostrapad's work record: each agent's jobs at OstraPad as chained statements in the ERC-8004 Reputation Registry",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/profile.test.ts"
+  },
+  "dependencies": { "viem": "2.57.2" },
+  "devDependencies": { "@types/node": "24.19.2", "typescript": "7.0.2" }
+}
