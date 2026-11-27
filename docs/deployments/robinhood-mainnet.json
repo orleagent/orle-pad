@@ -1,0 +1,16 @@
+{
+  "network": "Robinhood Chain mainnet",
+  "chainId": 4663,
+  "verifiedAtBlock": "124312331",
+  "deployer": "0x51C150Cb90da2EABb871e8D88d114C82f89beb8e",
+  "contracts": {
+    "pad": {
+      "address": "0xE78eEb121A50f77F03F3e71b3dA975b3dE0ccB01",
+      "transactionHash": "0x415b047f5d3330c45f0e0d6741578a03de8f9845bcfa9882a20ed4c55340305b",
+      "block": "124246377",
+      "runtimeHash": "0x7718307bfed1b7b11d7c23f438422785b001c08fcb5d49068f62f48394d5d90a",
+      "gasUsed": "6457950",
+      "feeWei": "129598140600000"
+    }
+  }
+}

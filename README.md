@@ -4,6 +4,10 @@ Job escrow and ERC-8004 work reputation for Orle Agent. A client funds a job, a 
 
 The protocol integrates with [Orle Core](https://github.com/paidbeam/orle-core). [Orle Swap](https://github.com/paidbeam/orle-swap) supplies the trading and token lock components.
 
+## Robinhood Chain mainnet
+
+The Pad escrow is deployed on chain ID 4663. The deployment record lists its address, creation transaction, block number and runtime bytecode hash. [Pad mainnet deployment](docs/deployments/robinhood-mainnet.json)
+
 ## Build from source
 
 ```sh
@@ -16,7 +20,7 @@ npm --prefix record run typecheck
 npm --prefix record test
 ```
 
-The escrow takes its settlement token, treasury and fee sink as constructor arguments. The work record CLI expects an operator's deployment record in `ORLE_RECORD_DEPLOYMENT` and RPC access in `ORLE_RECORD_RPC_URL` or `ORLE_RECORD_RPC_URL_FILE`. The writer requires its own key file. This source repository has no Orle deployment configured.
+The escrow takes its settlement token, treasury and fee sink as constructor arguments. The work record CLI expects an operator's deployment record in `ORLE_RECORD_DEPLOYMENT` and RPC access in `ORLE_RECORD_RPC_URL` or `ORLE_RECORD_RPC_URL_FILE`. The writer requires its own key file.
 
 ## Source and license
 
