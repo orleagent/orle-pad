@@ -4,8 +4,8 @@
 // rebuilds it from the pad's logs. Agent 20025's vault still approves a listing, but its registration file (since
 // 28 Oct) has no Ostrapad entry: it is not written about. A second pass finds nothing new; the hidden list leaves an
 // agent out; and the reader catches statements of another writer that drop a job, break the chain, or carry a file
-// that is not their hash. Needs anvil on PATH. OSTRA_RECORD_FORK_RPC (default Robinhood Chain's public RPC) is the
-// upstream, never printed. The registration files are read through OSTRA_RECORD_FORK_IPFS (a gateway prefix, such as
+// that is not their hash. Needs anvil on PATH. ORLE_RECORD_FORK_RPC (default Robinhood Chain's public RPC) is the
+// upstream, never printed. The registration files are read through ORLE_RECORD_FORK_IPFS (a gateway prefix, such as
 // Ostra's uploader), or else served from test/fixtures, the files' exact bytes (the writer checks every file against
 // the sha256 its CID names, wherever it comes from).
 import assert from "node:assert/strict";
@@ -22,11 +22,11 @@ import { TAG1, TAG2, buildStatement, feedbackHash, feedbackUri, fileBytes, type 
 import { verifyRecord } from "../src/reader.ts";
 import { writePass, type Listing } from "../src/writer.ts";
 
-// The upstream: OSTRA_RECORD_FORK_RPC_FILE (a file holding the URL, which may carry a key), OSTRA_RECORD_FORK_RPC, or
+// The upstream: ORLE_RECORD_FORK_RPC_FILE (a file holding the URL, which may carry a key), ORLE_RECORD_FORK_RPC, or
 // Robinhood Chain's public RPC. Never printed: anvil's errors are passed on with it replaced.
-const UPSTREAM = process.env.OSTRA_RECORD_FORK_RPC_FILE
-  ? readFileSync(process.env.OSTRA_RECORD_FORK_RPC_FILE, "utf8").split("\n")[0]!.trim()
-  : process.env.OSTRA_RECORD_FORK_RPC || "https://rpc.mainnet.chain.robinhood.com";
+const UPSTREAM = process.env.ORLE_RECORD_FORK_RPC_FILE
+  ? readFileSync(process.env.ORLE_RECORD_FORK_RPC_FILE, "utf8").split("\n")[0]!.trim()
+  : process.env.ORLE_RECORD_FORK_RPC || "https://rpc.mainnet.chain.robinhood.com";
 const hideUpstream = (t: string) => [UPSTREAM, (() => { try { return new URL(UPSTREAM).toString(); } catch { return UPSTREAM; } })()].reduce((x, u) => x.split(u).join("<rpc>"), t);
 const PAD: Address = "0x1BE28c4F08a548598fE0AA9b16DFD564C82E8055";
 const PAD_FROM = 98_932_088;
@@ -63,7 +63,7 @@ before(async () => {
   listings = [];
   for (const [id, provider] of Object.entries(PROVIDERS)) listings.push({ agentId: id, owner: (await ownerOf(client, BigInt(id)))!, provider });
   dir = mkdtempSync(join(tmpdir(), "orle-pad-record-"));
-  if (process.env.OSTRA_RECORD_FORK_IPFS) gateway = process.env.OSTRA_RECORD_FORK_IPFS;
+  if (process.env.ORLE_RECORD_FORK_IPFS) gateway = process.env.ORLE_RECORD_FORK_IPFS;
   else {
     const fixtures = new URL("./fixtures/", import.meta.url);
     files = createServer((req, res) => {

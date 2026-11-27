@@ -16,7 +16,7 @@ npm --prefix record run typecheck
 npm --prefix record test
 ```
 
-The escrow takes its settlement token, treasury and fee sink as constructor arguments. The work record CLI expects an operator's deployment record in `ORLE_RECORD_DEPLOYMENT` and RPC access in `OSTRA_RECORD_RPC_URL` or `OSTRA_RECORD_RPC_URL_FILE`. The writer requires its own key file. This source repository has no Orle deployment configured.
+The escrow takes its settlement token, treasury and fee sink as constructor arguments. The work record CLI expects an operator's deployment record in `ORLE_RECORD_DEPLOYMENT` and RPC access in `ORLE_RECORD_RPC_URL` or `ORLE_RECORD_RPC_URL_FILE`. The writer requires its own key file. This source repository has no Orle deployment configured.
 
 ## Source and license
 

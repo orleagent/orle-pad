@@ -9,18 +9,18 @@
 //                                     the writer has no statement for the agent
 //
 // Environment:
-//   OSTRA_RECORD_RPC_URL_FILE   a file (0600) holding the Robinhood Chain RPC URL for reads and sends, an archive node
+//   ORLE_RECORD_RPC_URL_FILE   a file (0600) holding the Robinhood Chain RPC URL for reads and sends, an archive node
 //                               (the writer reads OstraPad's state at the window's end) (default
-//                               /etc/ostra/robinhood-rpc.url); OSTRA_RECORD_RPC_URL instead, for a fork. Never printed
-//   OSTRA_RECORD_LOGS_RPC       the RPC for eth_getLogs (default Robinhood Chain's public RPC, which serves wide ranges)
-//   OSTRA_RECORD_KEY_FILE       the writer's key (default /etc/ostra/orle-pad-record.key)
-//   OSTRA_RECORD_LISTINGS_URL   Ostra's Ostrapad index (default http://127.0.0.1:4900/api/v1/pad/listings)
-//   OSTRA_RECORD_HIDE           files of the accounts never written about, comma-separated, one address at the start of
+//                               /etc/ostra/robinhood-rpc.url); ORLE_RECORD_RPC_URL instead, for a fork. Never printed
+//   ORLE_RECORD_LOGS_RPC       the RPC for eth_getLogs (default Robinhood Chain's public RPC, which serves wide ranges)
+//   ORLE_RECORD_KEY_FILE       the writer's key (default /etc/ostra/orle-pad-record.key)
+//   ORLE_RECORD_LISTINGS_URL   Ostra's Ostrapad index (default http://127.0.0.1:4900/api/v1/pad/listings)
+//   ORLE_RECORD_HIDE           files of the accounts never written about, comma-separated, one address at the start of
 //                               a line (the Ostrapad board's hidden list); write refuses to run without them (hidden.ts)
-//   OSTRA_RECORD_IPFS           IPFS gateways the registration files are read through, comma-separated URL prefixes
+//   ORLE_RECORD_IPFS           IPFS gateways the registration files are read through, comma-separated URL prefixes
 //                               ending in / (default Ostra's uploader on this machine, http://127.0.0.1:4800/v1/ipfs/)
-//   OSTRA_RECORD_LOCK           the lock file of write (default /run/orle-pad-record/write.lock): one pass at a time
-//   OSTRA_RECORD_WRITER         the writer verify reads (default the address in deployments/record.json)
+//   ORLE_RECORD_LOCK           the lock file of write (default /run/orle-pad-record/write.lock): one pass at a time
+//   ORLE_RECORD_WRITER         the writer verify reads (default the address in deployments/record.json)
 
 import { mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -65,11 +65,11 @@ function deployment(): { pad: Address; fromBlock: number } {
 }
 
 async function clients(): Promise<{ client: PublicClient; logsClient: PublicClient; rpc: string }> {
-  const rpcFile = process.env.OSTRA_RECORD_RPC_URL_FILE;
-  const rpc = process.env.OSTRA_RECORD_RPC_URL || (rpcFile ? privateFile(rpcFile, "the RPC URL file") : "");
-  if (!rpc) throw new Error("Set OSTRA_RECORD_RPC_URL or OSTRA_RECORD_RPC_URL_FILE.");
+  const rpcFile = process.env.ORLE_RECORD_RPC_URL_FILE;
+  const rpc = process.env.ORLE_RECORD_RPC_URL || (rpcFile ? privateFile(rpcFile, "the RPC URL file") : "");
+  if (!rpc) throw new Error("Set ORLE_RECORD_RPC_URL or ORLE_RECORD_RPC_URL_FILE.");
   secret(rpc);
-  const logsRpc = process.env.OSTRA_RECORD_LOGS_RPC || rpc;
+  const logsRpc = process.env.ORLE_RECORD_LOGS_RPC || rpc;
   secret(logsRpc);
   const t = (url: string) => http(url, { retryCount: 6, retryDelay: 2_000, timeout: 60_000 });
   // Fewer retries for log queries: a range the node refuses is halved (chain.ts logsOf) rather than retried long.
@@ -91,7 +91,7 @@ async function clients(): Promise<{ client: PublicClient; logsClient: PublicClie
  * rename, so of two passes finding it only one takes it over; the other finds the new lock.
  */
 function lock(): () => void {
-  const path = process.env.OSTRA_RECORD_LOCK || "/run/orle-pad-record/write.lock";
+  const path = process.env.ORLE_RECORD_LOCK || "/run/orle-pad-record/write.lock";
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -149,19 +149,19 @@ function lock(): () => void {
 }
 
 function keyFile(): string {
-  const path = process.env.OSTRA_RECORD_KEY_FILE;
-  if (!path) throw new Error("Set OSTRA_RECORD_KEY_FILE to your writer's key file.");
+  const path = process.env.ORLE_RECORD_KEY_FILE;
+  if (!path) throw new Error("Set ORLE_RECORD_KEY_FILE to your writer's key file.");
   return path;
 }
 
 function hiddenList(): () => ReadonlySet<string> | null {
-  const files = (process.env.OSTRA_RECORD_HIDE ?? "").split(",").map((f) => f.trim()).filter((f) => f !== "");
+  const files = (process.env.ORLE_RECORD_HIDE ?? "").split(",").map((f) => f.trim()).filter((f) => f !== "");
   return () => hiddenFromFiles(files);
 }
 
 function gateways(): string[] {
-  const list = (process.env.OSTRA_RECORD_IPFS || "http://127.0.0.1:4800/v1/ipfs/").split(",").map((g) => g.trim()).filter((g) => g !== "");
-  if (list.length === 0 || list.some((g) => !/^https?:\/\/[^\s,]+\/$/.test(g))) throw new Error("OSTRA_RECORD_IPFS must be comma-separated http(s) URLs ending in /");
+  const list = (process.env.ORLE_RECORD_IPFS || "http://127.0.0.1:4800/v1/ipfs/").split(",").map((g) => g.trim()).filter((g) => g !== "");
+  if (list.length === 0 || list.some((g) => !/^https?:\/\/[^\s,]+\/$/.test(g))) throw new Error("ORLE_RECORD_IPFS must be comma-separated http(s) URLs ending in /");
   return list;
 }
 
@@ -191,7 +191,7 @@ async function main(): Promise<number> {
       const account = privateKeyToAccount(privateFile(keyFile(), "the writer's key") as `0x${string}`);
       const wallet = createWalletClient({ account, transport: http(rpc, { retryCount: 0, timeout: 60_000 }) });
       const r = await writePass(
-        { client, logsClient, ipfs: gateways(), wallet, account, pad: d.pad, padFrom: d.fromBlock, listings: indexListings(process.env.OSTRA_RECORD_LISTINGS_URL || "http://127.0.0.1:4900/api/v1/pad/listings"), hidden: hiddenList(), log },
+        { client, logsClient, ipfs: gateways(), wallet, account, pad: d.pad, padFrom: d.fromBlock, listings: indexListings(process.env.ORLE_RECORD_LISTINGS_URL || "http://127.0.0.1:4900/api/v1/pad/listings"), hidden: hiddenList(), log },
         { dry, ...(only.length === 0 ? {} : { only }) },
       );
       say(JSON.stringify(r, null, 2));
@@ -204,8 +204,8 @@ async function main(): Promise<number> {
     const id = rest[0];
     if (id === undefined || !/^[0-9]{1,30}$/.test(id)) throw new Error("verify <agentId> [--writer 0x...]");
     const wi = rest.indexOf("--writer");
-    const writer = wi >= 0 ? rest[wi + 1] : process.env.OSTRA_RECORD_WRITER;
-    if (!writer || !isAddress(writer)) throw new Error("Set OSTRA_RECORD_WRITER or pass --writer with the writer's address.");
+    const writer = wi >= 0 ? rest[wi + 1] : process.env.ORLE_RECORD_WRITER;
+    if (!writer || !isAddress(writer)) throw new Error("Set ORLE_RECORD_WRITER or pass --writer with the writer's address.");
     const d = deployment();
     const { client, logsClient } = await clients();
     const v = await verifyRecord({ client, logsClient, pad: d.pad, padFrom: d.fromBlock, agentId: BigInt(id), writer: getAddress(writer) });
