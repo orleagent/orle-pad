@@ -2,7 +2,9 @@
 
 Job escrow and ERC-8004 work reputation for Orle Agent. A client funds a job, a provider accepts and submits the work, and a fixed evaluator or evaluator pool settles the job. The work record SDK reconstructs completed and disputed work from contract events.
 
-The protocol integrates with [Orle Core](https://github.com/paidbeam/orle-core). [Orle Swap](https://github.com/paidbeam/orle-swap) supplies the trading and token lock components.
+[Website](https://orleagent.xyz) · [Documentation](https://orleagent.xyz/docs/)
+
+The protocol integrates with [Orle Core](https://github.com/orleagent/orle-core). [Orle Swap](https://github.com/orleagent/orle-swap) supplies the trading and token lock components.
 
 ## Robinhood Chain mainnet
 
@@ -11,7 +13,7 @@ The Pad escrow is deployed on chain ID 4663. The deployment record lists its add
 ## Build from source
 
 ```sh
-git clone --recurse-submodules https://github.com/paidbeam/orle-pad.git
+git clone --recurse-submodules https://github.com/orleagent/orle-pad.git
 cd orle-pad
 forge build
 forge test --no-match-path '**/*.fork.t.sol'
